@@ -1,1 +1,0 @@
-# sqs-fargate-worker-example

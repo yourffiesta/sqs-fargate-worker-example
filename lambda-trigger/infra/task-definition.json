@@ -1,0 +1,39 @@
+{
+  "family": "sqs-worker-lambda-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/sqs-worker-lambda-task-role",
+  "containerDefinitions": [
+    {
+      "name": "worker",
+      "image": "ACCOUNT_ID.dkr.ecr.ap-northeast-2.amazonaws.com/sqs-worker-lambda:latest",
+      "essential": true,
+      "environment": [
+        {
+          "name": "AWS_REGION",
+          "value": "us-west-2"
+        },
+        {
+          "name": "S3_OUTPUT_PREFIX",
+          "value": "processed/"
+        },
+        {
+          "name": "DLQ_URL",
+          "value": "https://sqs.us-west-2.amazonaws.com/285807177829/sqs-fargate-lambda-dlq"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/sqs-worker-lambda",
+          "awslogs-region": "us-west-2",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
